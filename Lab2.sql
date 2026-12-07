@@ -9,7 +9,7 @@ WHERE product_id = 109
 -- 2. Выбрать все даты заказов, доставленных в Москву, срок сборки которых не превышал двух дней.
 SELECT DISTINCT order_date
 FROM orders
-WHERE delivery_address ILIKE '%Москва%'
+WHERE LOWER(delivery_address) LIKE '%москва%'
   AND assembly_deadline - order_date <= 2;
 
 -- 3. Создать таблицу, содержащую данные 2 запроса с указанием адресов доставки.
